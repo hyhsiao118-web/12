@@ -1,68 +1,233 @@
 
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kyoto Journey Planner | Luxury Edition</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,900;1,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;900&display=swap');
-        
-        body {
-            font-family: 'Noto Sans TC', sans-serif;
-            background-color: #FAF9F6;
-            color: #1A1A1A;
-        }
-        .serif {
-            font-family: 'Noto Serif TC', serif;
-        }
-        .luxury-font {
-            font-family: 'Bodoni Moda', serif;
-        }
-        .itinerary-line::before {
-            content: '';
-            position: absolute;
-            left: 11px;
-            top: 0;
-            bottom: 0;
-            width: 1px;
-            background: linear-gradient(to bottom, #C5A059 0%, transparent 100%);
-            z-index: 0;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #C5A059;
-            border-radius: 10px;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.6s ease-out forwards;
-        }
-    </style>
-<script type="importmap">
-{
-  "imports": {
-    "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
-<body>
-    <div id="root"></div>
-<script type="module" src="/index.tsx"></script>
-</body>
-</html>
+import { TravelPlan } from './types';
+
+export const INITIAL_DATA: TravelPlan = {
+  title: "京都 7 天 6 夜 關西冬之行",
+  startDate: "2025-02-08",
+  endDate: "2025-02-14",
+  days: [
+    {
+      id: 1,
+      date: "2/8",
+      dayOfWeek: "六",
+      weather: "晴天",
+      temp: "3°C-10°C",
+      transport: "CI156 / 利木津巴士",
+      transportTicket: "Ticket",
+      hotel: "素居旅舍 (Guesthouse Soi)",
+      schedule: [
+        { id: '1-1', time: "05:00", activity: "派車接送 (前往機場)" },
+        { id: '1-2', time: "08:05-11:35", activity: "CI156 起飛 (T2) -> 抵達 關西 T1" },
+        { id: '1-3', time: "13:00", activity: "利木津巴士往京都車站 (約1.5hr)" },
+        { id: '1-4', time: "14:30", activity: "京都車站用餐" },
+        { id: '1-5', time: "15:00", activity: "飯店 Check-in / 放行李" },
+        { id: '1-6', time: "16:00", activity: "清水寺周邊/飯店附近散步" }
+      ],
+      shopping: [
+        { id: 's1-1', name: "京都Porta", location: "京都車站" },
+        { id: 's1-2', name: "Bic Camera (JR京都站店)", location: "京都車站" },
+        { id: 's1-3', name: "GU/Uniqlo", location: "京都車站(Avanti)" }
+      ],
+      food: {
+        breakfast: "",
+        lunch: "京都車站內",
+        dinner: "飯店附近",
+        wishlist: ["京都車站美食"]
+      },
+      remarks: [
+        "抵達 T1 1樓大廳後，從 C 出口搭利木津巴士最快。",
+        "素居旅舍距離清水寺步行約 10 分鐘。"
+      ]
+    },
+    {
+      id: 2,
+      date: "2/9",
+      dayOfWeek: "日",
+      weather: "晴天",
+      temp: "2°C-9°C",
+      transport: "京阪電車 / 近鐵",
+      transportTicket: "IC Card",
+      hotel: "素居旅舍 (Guesthouse Soi)",
+      schedule: [
+        { id: '2-1', time: "09:00", activity: "前往伏見桃山 (酒藏+老街)" },
+        { id: '2-2', time: "09:30", activity: "伏見十石舟 (搭船或河岸散步)" },
+        { id: '2-3', time: "12:00", activity: "午餐" },
+        { id: '2-4', time: "13:30", activity: "前往宇治 (伏見桃山→中書島→宇治)" },
+        { id: '2-5', time: "14:30", activity: "宇治平等院＋抹茶體驗" },
+        { id: '2-6', time: "17:30", activity: "返回京都" }
+      ],
+      shopping: [],
+      food: {
+        breakfast: "",
+        lunch: "伏見桃山",
+        dinner: "京都",
+        wishlist: ["抹茶甜點"]
+      },
+      remarks: [
+        "伏見到宇治很近，京阪電車轉一次車約20分鐘。"
+      ]
+    },
+    {
+      id: 3,
+      date: "2/10",
+      dayOfWeek: "一",
+      weather: "多雲",
+      temp: "4°C-11°C",
+      transport: "E-bike / 步行",
+      transportTicket: "Ticket",
+      hotel: "素居旅舍 (Guesthouse Soi)",
+      schedule: [
+        { id: '3-1', time: "09:30", activity: "清水寺附近取 E-Bike (調整座椅確認電量)" },
+        { id: '3-2', time: "09:45-10:15", activity: "高台寺周邊 (慢騎+步行)" },
+        { id: '3-3', time: "10:30-11:00", activity: "八坂神社 (騎車/停車休息)" },
+        { id: '3-4', time: "11:15-12:45", activity: "祇園/河原町午餐 (坐著吃不趕行程)" },
+        { id: '3-5', time: "13:00-14:30", activity: "鴨川河岸騎行 (平坦舒服)" },
+        { id: '3-6', time: "14:45-15:30", activity: "下鴨神社 (選)" },
+        { id: '3-7', time: "15:45-16:30", activity: "京都御苑 (選/大草地放鬆)" },
+        { id: '3-8', time: "16:45-17:30", activity: "河原町咖啡/甜點補體力" },
+        { id: '3-9', time: "17:30-18:30", activity: "晚餐 (吃完就還車)" },
+        { id: '3-10', time: "18:30", activity: "河原町還車 (不夜騎)" }
+      ],
+      shopping: [
+        { id: 's3-1', name: "唐吉訶德", location: "河原町" },
+        { id: 's3-2', name: "松本清、大國藥妝", location: "河原町" }
+      ],
+      food: {
+        breakfast: "",
+        lunch: "祇園/河原町",
+        dinner: "河原町",
+        wishlist: []
+      },
+      remarks: [
+        "⚠️老街、神社內禁止騎行，需牽車。腳踏車請停指定停車場。",
+        "清水寺、祇園人潮多，牽車可能比騎車快，要有運動量的心理準備。",
+        "備案：若下雪或不騎車，改走清水寺→祇園→金閣寺→龍安寺路線。"
+      ]
+    },
+    {
+      id: 4,
+      date: "2/11",
+      dayOfWeek: "二",
+      weather: "晴天",
+      temp: "1°C-8°C",
+      transport: "租車自駕 (建明租車)",
+      transportTicket: "Ticket",
+      hotel: "美山周邊",
+      schedule: [
+        { id: '4-1', time: "08:30", activity: "前往租車地取車" },
+        { id: '4-2', time: "09:00", activity: "出發前往美山" },
+        { id: '4-3', time: "11:00", activity: "美山茅草屋之里觀光" },
+        { id: '4-4', time: "12:30", activity: "美山午餐" },
+        { id: '4-5', time: "14:00", activity: "美山周邊漫遊/Check-in" }
+      ],
+      shopping: [],
+      food: {
+        breakfast: "",
+        lunch: "美山",
+        dinner: "美山",
+        wishlist: []
+      },
+      remarks: [
+        "建明租車 TEL:03-577-0858。",
+        "1. 確認台灣駕照 + 日文譯本都在效期內。",
+        "2. **務必確認車輛配備雪胎 (Snow Tires)**，美山2月有積雪可能。"
+      ]
+    },
+    {
+      id: 5,
+      date: "2/12",
+      dayOfWeek: "三",
+      weather: "晴天",
+      temp: "3°C-9°C",
+      transport: "自駕 / JR",
+      transportTicket: "IC Card",
+      hotel: "大阪市區",
+      schedule: [
+        { id: '5-1', time: "10:00", activity: "美山出發回程" },
+        { id: '5-2', time: "12:00", activity: "嵐山觀光/午餐" },
+        { id: '5-3', time: "15:00", activity: "嵐山周邊/往市區移動" },
+        { id: '5-4', time: "17:00", activity: "傍晚歸還租車" },
+        { id: '5-5', time: "18:00", activity: "往大阪住宿移動" },
+        { id: '5-6', time: "19:30", activity: "大阪晚餐" }
+      ],
+      shopping: [],
+      food: {
+        breakfast: "",
+        lunch: "嵐山",
+        dinner: "大阪",
+        wishlist: []
+      },
+      remarks: [
+        "今日還車，記得檢查隨身物品。",
+        "【行李移動】若全家行李塞不下車，建議Day 4先寄放京都車站，本日還車後再領取去大阪。"
+      ]
+    },
+    {
+      id: 6,
+      date: "2/13",
+      dayOfWeek: "四",
+      weather: "晴天",
+      temp: "4°C-12°C",
+      transport: "新幹線 / JR神戶線",
+      transportTicket: "Ticket",
+      hotel: "大阪市區",
+      schedule: [
+        { id: '6-1', time: "07:30-08:00", activity: "從大阪出發 (建議搭新幹線)" },
+        { id: '6-2', time: "08:45", activity: "抵達姬路站" },
+        { id: '6-3', time: "09:00-09:20", activity: "前往姬路城 (步行15分/巴士5分)" },
+        { id: '6-4', time: "09:30-11:30", activity: "參觀姬路城主塔及城內區域" },
+        { id: '6-5', time: "11:30-12:30", activity: "午餐 (姬路關東煮/穴子丼)" },
+        { id: '6-6', time: "12:45-14:00", activity: "參觀好古園" },
+        { id: '6-7', time: "14:15-15:30", activity: "姬路市立美術館/書寫山圓教寺(選)" },
+        { id: '6-8', time: "15:30-16:00", activity: "姬路站購物 (piole姬路)" },
+        { id: '6-9', time: "16:30-17:30", activity: "返回大阪" },
+        { id: '6-10', time: "18:00", activity: "晚餐 (心齋橋/道頓堀)" }
+      ],
+      shopping: [
+        { id: 's6-1', name: "piole姬路", location: "姬路站購物中心" },
+        { id: 's6-2', name: "Bic Camera", location: "難波/心齋橋" },
+        { id: 's6-3', name: "唐吉訶德(摩天輪)", location: "道頓堀" },
+        { id: 's6-4', name: "GU/Uniqlo", location: "心齋橋(旗艦店)" }
+      ],
+      food: {
+        breakfast: "",
+        lunch: "姬路站周邊",
+        dinner: "大阪難波",
+        wishlist: ["穴子丼", "姬路關東煮"]
+      },
+      remarks: [
+        "姬路城+好古園聯票 ¥1,050。新幹線約30-40分(¥3800)，JR新快速約1小時20分(¥1520)。",
+        "【注意】姬路城需爬非常陡的木樓梯(脫鞋)，膝蓋不好者建議斟酌，或在城下拍照即可。"
+      ]
+    },
+    {
+      id: 7,
+      date: "2/14",
+      dayOfWeek: "五",
+      weather: "晴天",
+      temp: "5°C-13°C",
+      transport: "南海電鐵 / CI173",
+      transportTicket: "Ticket",
+      hotel: "溫暖的家",
+      schedule: [
+        { id: '7-1', time: "09:00", activity: "Check-out 往機場方向移動" },
+        { id: '7-2', time: "10:00", activity: "寄放行李 (臨空城或機場)" },
+        { id: '7-3', time: "11:00", activity: "臨空城 Outlet (Rinku Premium Outlets)" },
+        { id: '7-4', time: "16:00", activity: "前往關西機場報到" },
+        { id: '7-5', time: "19:00-21:15", activity: "CI173 起飛 -> 抵達台灣" }
+      ],
+      shopping: [
+        { id: 's7-1', name: "Rinku Premium Outlets", location: "關西機場旁" }
+      ],
+      food: {
+        breakfast: "",
+        lunch: "Outlet",
+        dinner: "機上/機場",
+        wishlist: []
+      },
+      remarks: [
+        "請確認好行李重量與登機時間。"
+      ]
+    }
+  ]
+};
